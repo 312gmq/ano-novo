@@ -1,0 +1,381 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Kemilly ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f7edf8, #e8d8ee, #f8e9ef);
+    font-family: 'Montserrat', sans-serif;
+    color: #513c58;
+    overflow-x: hidden;
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.card {
+    width: 100%;
+    max-width: 760px;
+    padding: 55px 35px;
+    text-align: center;
+    background: rgba(255,255,255,.78);
+    border: 1px solid #ffffff;
+    border-radius: 25px;
+    box-shadow: 0 20px 70px #76547f30;
+    position: relative;
+    overflow: hidden;
+}
+
+.small-title {
+    letter-spacing: 4px;
+    font-size: 10px;
+    color: #a17b9e;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(42px, 8vw, 65px);
+    font-weight: 500;
+    color: #795984;
+    margin: 25px 0 12px;
+}
+
+.subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 21px;
+    color: #a27691;
+}
+
+.flowers {
+    margin: 35px 0;
+    font-size: 38px;
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+}
+
+.flowers span {
+    animation: sway 3s ease-in-out infinite;
+}
+
+.flowers span:nth-child(2) {
+    animation-delay: .5s;
+}
+
+.flowers span:nth-child(3) {
+    animation-delay: 1s;
+}
+
+@keyframes sway {
+    50% { transform: translateY(-9px) rotate(5deg); }
+}
+
+.intro {
+    max-width: 500px;
+    margin: auto;
+    font-size: 13px;
+    line-height: 2;
+    color: #79677c;
+}
+
+button {
+    margin-top: 30px;
+    border: none;
+    border-radius: 30px;
+    padding: 16px 28px;
+    background: linear-gradient(120deg, #85618f, #b17e9a);
+    color: white;
+    font-family: Montserrat, sans-serif;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: .3s;
+    box-shadow: 0 8px 25px #79598440;
+}
+
+button:hover {
+    transform: translateY(-3px);
+}
+
+#letter {
+    display: none;
+    text-align: left;
+    max-width: 560px;
+    margin: 40px auto 0;
+    animation: appear 1.5s ease;
+}
+
+#letter.show {
+    display: block;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#letter p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    line-height: 1.85;
+    margin-bottom: 20px;
+    color: #604b64;
+}
+
+.signature {
+    text-align: right;
+    font-style: italic;
+    font-size: 25px !important;
+    color: #966b8a !important;
+    margin-top: 30px;
+}
+
+.line {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #c9a6bc, transparent);
+    margin: 30px 0;
+}
+
+.music {
+    text-align: center;
+    font-size: 12px;
+    line-height: 2;
+    color: #927b94;
+}
+
+.music a {
+    color: #91658b;
+    text-decoration: none;
+    border-bottom: 1px solid #c9a6bc;
+}
+
+.footer {
+    margin-top: 35px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #b394ae;
+    text-transform: uppercase;
+}
+
+.petal {
+    position: fixed;
+    top: -30px;
+    pointer-events: none;
+    z-index: 10;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(600deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width: 500px) {
+    .card { padding: 40px 22px; }
+    #letter p { font-size: 19px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<main class="card">
+
+    <div class="small-title">
+        Uma mensagem escrita com carinho
+    </div>
+
+    <h1>Para você, Kemilly</h1>
+
+    <div class="subtitle">
+        Que o novo ano floresça em seu coração. ♡
+    </div>
+
+    <div class="flowers">
+        <span>🌷</span>
+        <span>🤍</span>
+        <span>🌹</span>
+    </div>
+
+    <div class="intro">
+        Existem palavras que merecem ser guardadas,
+        sentimentos que merecem ser demonstrados
+        e pessoas que tornam a vida mais especial.
+
+        <br><br>
+
+        Antes que um novo capítulo comece,
+        gostaria que você recebesse estas palavras.
+    </div>
+
+    <button id="openButton" onclick="openLetter()">
+        Uma surpresa para você ♡
+    </button>
+
+    <section id="letter">
+
+        <div class="line"></div>
+
+        <p>Oi, Kemilly. 💜</p>
+
+        <p>
+        Tem pessoas que chegam de mansinho e,
+        sem perceber, deixam os dias mais bonitos.
+        Você é uma dessas pessoas.
+        </p>
+
+        <p>
+        Por isso, antes que um novo ano comece,
+        queria te entregar um pouquinho do carinho
+        que tenho por você.
+        </p>
+
+        <p>
+        Eu espero, de coração, que 2027 seja muito
+        diferente do ano que passou. Que seja um ano
+        de paz, felicidade, conquistas, sorrisos
+        verdadeiros e momentos que façam você
+        esquecer um pouquinho de tudo aquilo
+        que já te fez sofrer.
+        </p>
+
+        <p>
+        Sei que nem todos os dias foram fáceis,
+        e talvez algumas coisas ainda pesem.
+        Mas quero que saiba que não precisa
+        enfrentar tudo sozinha.
+        </p>
+
+        <p>
+        Neste novo ano, quero continuar por perto.
+        Quero estar ao seu lado sempre que precisar,
+        seja para te ouvir, te apoiar, te fazer sorrir
+        ou simplesmente ficar ali, mesmo quando
+        não houver nada para dizer.
+        </p>
+
+        <p>
+        Não sei exatamente o que o futuro reserva,
+        mas sei que gostaria de fazer parte de
+        alguns dos seus melhores momentos.
+        Sem pressa, sem cobranças, apenas
+        deixando as coisas acontecerem
+        naturalmente.
+        </p>
+
+        <p>
+        Quero ver você realizando seus sonhos,
+        conquistando aquilo que deseja e descobrindo
+        cada vez mais motivos para sorrir.
+        Que nunca faltem pessoas boas ao seu redor,
+        carinho nos dias difíceis e esperança
+        nos dias incertos.
+        </p>
+
+        <p>
+        Se eu pudesse desejar apenas uma coisa
+        para você neste novo ano, seria que
+        a vida fosse mais gentil com seu coração.
+        Você merece viver coisas lindas,
+        receber amor, sentir paz e ser feliz
+        de verdade.
+        </p>
+
+        <p>
+        Obrigado por ser alguém que, de alguma forma,
+        tornou meu ano mais especial.
+        Espero que o próximo seja ainda mais bonito
+        e que eu possa estar presente em muitos
+        momentos dele.
+        </p>
+
+        <p>
+        Feliz Ano-Novo, Kemilly.
+        Que sua vida floresça como um jardim
+        na primavera. 🌷
+        </p>
+
+        <p class="signature">
+            Com carinho,<br>
+            Gabriel ♡
+        </p>
+
+        <div class="line"></div>
+
+        <div class="music">
+            Uma música que me faz lembrar de você ♡
+            <br>
+            <a href="https://open.spotify.com/search/Trevo%20Tu%20ANAVITORIA"
+               target="_blank">
+                Trevo (Tu) — ANAVITÓRIA e Tiago Iorc
+            </a>
+        </div>
+
+    </section>
+
+    <div class="footer">
+        Um novo ano, novas flores, novos momentos
+    </div>
+
+</main>
+</div>
+
+<script>
+function openLetter() {
+    const letter = document.getElementById("letter");
+    const button = document.getElementById("openButton");
+
+    letter.classList.add("show");
+    button.style.display = "none";
+
+    for (let i = 0; i < 35; i++) {
+        setTimeout(createPetal, i * 100);
+    }
+}
+
+function createPetal() {
+    const petal = document.createElement("div");
+
+    petal.className = "petal";
+    petal.innerHTML = Math.random() > 0.5 ? "🌸" : "♡";
+
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.fontSize = (12 + Math.random() * 15) + "px";
+    petal.style.animationDuration = (5 + Math.random() * 6) + "s";
+
+    document.body.appendChild(petal);
+
+    setTimeout(() => petal.remove(), 12000);
+}
+</script>
+
+</body>
+</html>
